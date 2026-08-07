@@ -165,8 +165,8 @@ const ClientList: React.FC<ClientListProps> = ({ clients, onSelectClient, onAddN
   const SortIndicator = ({ column }: { column: SortKey }) => {
     if (sortConfig.key !== column) return <i className="fa-solid fa-sort ml-1 opacity-20 group-hover:opacity-100 transition-opacity"></i>;
     return sortConfig.direction === 'asc'
-      ? <i className="fa-solid fa-sort-up ml-1 text-blue-600"></i>
-      : <i className="fa-solid fa-sort-down ml-1 text-blue-600"></i>;
+      ? <i className="fa-solid fa-sort-up ml-1 text-amber-400"></i>
+      : <i className="fa-solid fa-sort-down ml-1 text-amber-400"></i>;
   };
 
   const dncCount = useMemo(() => {
@@ -177,17 +177,17 @@ const ClientList: React.FC<ClientListProps> = ({ clients, onSelectClient, onAddN
   }, [clients, localTradingParties]);
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    <div className="bg-[#141414] rounded-xl shadow-lg border border-amber-400/10 overflow-hidden">
       {/* Filters Header */}
-      <div className="p-4 border-b border-slate-100 bg-slate-50/50 space-y-4">
+      <div className="p-4 border-b border-amber-400/10 bg-[#1c1c1c]/50 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Search */}
           <div className="relative flex-1 max-w-md">
-            <i className="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <i className="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"></i>
             <input
               type="text"
               placeholder="Search by ID, Client, CRM..."
-              className="w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm shadow-sm"
+              className="w-full pl-10 pr-4 py-2 bg-[#1c1c1c] border border-amber-400/20 rounded-lg focus:ring-2 focus:ring-amber-400/40 outline-none text-sm shadow-sm text-amber-50"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -197,16 +197,16 @@ const ClientList: React.FC<ClientListProps> = ({ clients, onSelectClient, onAddN
             {onAddNewClient && (
               <button
                 onClick={onAddNewClient}
-                className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-xs font-bold shadow-sm hover:bg-indigo-700 transition flex items-center"
+                className="px-4 py-2 bg-linear-to-r from-amber-300 to-amber-500 text-[#1c1408] rounded-lg text-xs font-bold shadow-sm hover:from-amber-200 hover:to-amber-400 transition flex items-center"
               >
                 <i className="fa-solid fa-plus mr-2"></i> Add Client
               </button>
             )}
             {/* CRM Filter Dropdown */}
             <div className="relative min-w-[180px]">
-              <i className="fa-solid fa-user-tie absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <i className="fa-solid fa-user-tie absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
               <select
-                className="w-full pl-9 pr-8 py-2 bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-xs font-semibold appearance-none cursor-pointer shadow-sm"
+                className="w-full pl-9 pr-8 py-2 bg-[#1c1c1c] border border-amber-400/20 rounded-lg focus:ring-2 focus:ring-amber-400/40 outline-none text-xs font-semibold appearance-none cursor-pointer shadow-sm text-amber-50"
                 value={crmFilter}
                 onChange={(e) => setCrmFilter(e.target.value)}
               >
@@ -215,49 +215,49 @@ const ClientList: React.FC<ClientListProps> = ({ clients, onSelectClient, onAddN
                   <option key={crm} value={crm}>{crm}</option>
                 ))}
               </select>
-              <i className="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 text-[10px] pointer-events-none"></i>
+              <i className="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 text-[10px] pointer-events-none"></i>
             </div>
 
             {/* Status Tabs */}
-            <div className="flex bg-white border border-slate-200 rounded-lg p-1 shadow-sm overflow-x-auto">
+            <div className="flex bg-[#1c1c1c] border border-amber-400/20 rounded-lg p-1 shadow-sm overflow-x-auto">
               <button
                 onClick={() => setStatusFilter('all')}
-                className={`px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${statusFilter === 'all' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-50'
+                className={`px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${statusFilter === 'all' ? 'bg-linear-to-r from-amber-300 to-amber-500 text-[#1c1408] shadow-sm' : 'text-slate-400 hover:bg-white/5'
                   }`}
               >
                 All
               </button>
               <button
                 onClick={() => setStatusFilter('overdue')}
-                className={`px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${statusFilter === 'overdue' ? 'bg-red-600 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-50'
+                className={`px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${statusFilter === 'overdue' ? 'bg-red-600 text-white shadow-sm' : 'text-slate-400 hover:bg-white/5'
                   }`}
               >
                 Overdue
               </button>
               <button
                 onClick={() => setStatusFilter('today')}
-                className={`px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${statusFilter === 'today' ? 'bg-amber-500 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-50'
+                className={`px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${statusFilter === 'today' ? 'bg-amber-500 text-white shadow-sm' : 'text-slate-400 hover:bg-white/5'
                   }`}
               >
                 Today
               </button>
               <button
                 onClick={() => setStatusFilter('7days_before')}
-                className={`px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${statusFilter === '7days_before' ? 'bg-purple-600 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-50'
+                className={`px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${statusFilter === '7days_before' ? 'bg-purple-600 text-white shadow-sm' : 'text-slate-400 hover:bg-white/5'
                   }`}
               >
                 3 Days Before
               </button>
               <button
                 onClick={() => setStatusFilter('10days_before')}
-                className={`px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${statusFilter === '10days_before' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-50'
+                className={`px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${statusFilter === '10days_before' ? 'bg-linear-to-r from-amber-300 to-amber-500 text-[#1c1408] shadow-sm' : 'text-slate-400 hover:bg-white/5'
                   }`}
               >
                 10 Days Before
               </button>
               <button
                 onClick={() => setStatusFilter('trading_party')}
-                className={`px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${statusFilter === 'trading_party' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-50'
+                className={`px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${statusFilter === 'trading_party' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-400 hover:bg-white/5'
                   }`}
               >
                 DNC ({dncCount})
@@ -271,11 +271,11 @@ const ClientList: React.FC<ClientListProps> = ({ clients, onSelectClient, onAddN
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-slate-50 text-slate-500 text-[10px] uppercase tracking-wider font-bold">
+            <tr className="bg-[#1c1c1c] text-slate-400 text-[10px] uppercase tracking-wider font-bold">
               <th className="px-6 py-4">ID & Client</th>
               <th className="px-6 py-4">CRM / Product</th>
               <th
-                className="px-6 py-4 cursor-pointer group hover:bg-slate-100 transition-colors"
+                className="px-6 py-4 cursor-pointer group hover:bg-white/5 transition-colors"
                 onClick={() => handleSort('lastOrderDate')}
               >
                 <div className="flex items-center">
@@ -284,7 +284,7 @@ const ClientList: React.FC<ClientListProps> = ({ clients, onSelectClient, onAddN
                 </div>
               </th>
               <th
-                className="px-6 py-4 cursor-pointer group hover:bg-slate-100 transition-colors"
+                className="px-6 py-4 cursor-pointer group hover:bg-white/5 transition-colors"
                 onClick={() => handleSort('nextFollowUpDate')}
               >
                 <div className="flex items-center">
@@ -295,13 +295,13 @@ const ClientList: React.FC<ClientListProps> = ({ clients, onSelectClient, onAddN
               <th className="px-6 py-4 text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-white/5">
             {loading ? (
               <tr>
                 <td colSpan={5} className="px-6 py-24 text-center">
                   <div className="flex flex-col items-center justify-center">
-                    <div className="h-10 w-10 rounded-full border-4 border-slate-200 border-t-indigo-600 animate-spin mb-4"></div>
-                    <p className="text-slate-400 font-bold text-xs tracking-widest uppercase">Loading Clients...</p>
+                    <div className="h-10 w-10 rounded-full border-4 border-amber-400/20 border-t-amber-400 animate-spin mb-4"></div>
+                    <p className="text-slate-500 font-bold text-xs tracking-widest uppercase">Loading Clients...</p>
                   </div>
                 </td>
               </tr>
@@ -318,84 +318,84 @@ const ClientList: React.FC<ClientListProps> = ({ clients, onSelectClient, onAddN
                 const isOverdueStatus = status === 'red';
 
                 const colorMap = {
-                  red: 'bg-red-100 text-red-700 border-red-200',
+                  red: 'bg-red-500/10 text-red-400 border-red-500/20',
                   orange: 'bg-amber-500 text-white border-amber-600 shadow-sm animate-pulse-slow',
-                  blue: 'bg-blue-100 text-blue-700 border-blue-200'
+                  blue: 'bg-blue-500/10 text-blue-400 border-blue-500/20'
                 };
 
                 return (
                   <tr
                     key={client.id}
                     className={`transition-all group relative ${isTodayStatus
-                      ? 'bg-amber-50/60 border-l-4 border-l-amber-500'
+                      ? 'bg-amber-400/5 border-l-4 border-l-amber-500'
                       : isOverdueStatus
-                        ? 'bg-red-50/30'
-                        : 'hover:bg-slate-50'
+                        ? 'bg-red-500/5'
+                        : 'hover:bg-white/5'
                       }`}
                   >
                     <td className="px-6 py-4">
                       <div className="flex items-start space-x-3">
                         <div className="flex flex-col items-center">
-                          <span className="text-[10px] font-bold bg-slate-900 text-white px-2 py-0.5 rounded-md shadow-sm">
+                          <span className="text-[10px] font-bold bg-linear-to-br from-amber-300 to-amber-500 text-[#1c1408] px-2 py-0.5 rounded-md shadow-sm">
                             {client.id}
                           </span>
                           {isTodayStatus && (
-                            <span className="text-[8px] font-black text-amber-600 uppercase mt-1 tracking-tighter">Today</span>
+                            <span className="text-[8px] font-black text-amber-400 uppercase mt-1 tracking-tighter">Today</span>
                           )}
                         </div>
                         <div className="flex flex-col">
-                          <span className="font-semibold text-slate-900">{client.clientName}</span>
+                          <span className="font-semibold text-amber-50">{client.clientName}</span>
                           <span className="text-xs text-slate-500">{client.contactPerson} • {client.number}</span>
                         </div>
                       </div>
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex flex-col">
-                        <span className="text-sm font-medium text-slate-700">{client.crmName}</span>
-                        <span className="text-xs text-blue-600 font-medium">{client.productName}</span>
+                        <span className="text-sm font-medium text-slate-300">{client.crmName}</span>
+                        <span className="text-xs text-amber-400 font-medium">{client.productName}</span>
                       </div>
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex flex-col gap-1.5">
                         <div className="flex items-center text-[10px] text-slate-500 font-medium">
-                          <i className="fa-solid fa-phone-volume mr-2 w-3 text-slate-400"></i>
-                          Last Call: <span className="ml-1 text-slate-700">{client.lastCallingDate || 'Never'}</span>
+                          <i className="fa-solid fa-phone-volume mr-2 w-3 text-slate-500"></i>
+                          Last Call: <span className="ml-1 text-slate-300">{client.lastCallingDate || 'Never'}</span>
                         </div>
-                        <div className="flex items-center text-[10px] text-slate-600 font-semibold">
-                          <i className="fa-solid fa-cart-shopping mr-2 w-3 text-slate-400"></i>
-                          Last Order: <span className={`ml-1 ${sortConfig.key === 'lastOrderDate' ? 'text-blue-600 font-black' : 'text-slate-900'}`}>{formatLastOrderDate(client.lastOrderDate || 'N/A')}</span>
+                        <div className="flex items-center text-[10px] text-slate-400 font-semibold">
+                          <i className="fa-solid fa-cart-shopping mr-2 w-3 text-slate-500"></i>
+                          Last Order: <span className={`ml-1 ${sortConfig.key === 'lastOrderDate' ? 'text-amber-400 font-black' : 'text-amber-50'}`}>{formatLastOrderDate(client.lastOrderDate || 'N/A')}</span>
                         </div>
                         {client.lastOrderRate && (
                           <div className="flex items-center text-[10px] text-slate-500">
-                            <i className="fa-solid fa-receipt mr-2 w-3 text-slate-400"></i>
-                            Order Rate: <span className="ml-1 font-bold text-rose-600">{client.lastOrderRate}</span>
+                            <i className="fa-solid fa-receipt mr-2 w-3 text-slate-500"></i>
+                            Order Rate: <span className="ml-1 font-bold text-rose-400">{client.lastOrderRate}</span>
                           </div>
                         )}
                         {client.lastOrderRateQuotedDate && client.lastOrderRateQuotedDate !== 'N/A' && (
                           <div className="flex items-center text-[10px] text-slate-500">
-                            <i className="fa-solid fa-calendar-day mr-2 w-3 text-slate-400"></i>
-                            Enquiry date: <span className="ml-1 font-bold text-indigo-600">{client.lastOrderRateQuotedDate}</span>
+                            <i className="fa-solid fa-calendar-day mr-2 w-3 text-slate-500"></i>
+                            Enquiry date: <span className="ml-1 font-bold text-amber-400">{client.lastOrderRateQuotedDate}</span>
                           </div>
                         )}
                         {client.lastRateQuoted && (
                           <div className="flex items-center text-[10px] text-slate-500">
-                            <i className="fa-solid fa-tag mr-2 w-3 text-slate-400"></i>
-                            Enquiry Rate: <span className="ml-1 font-bold text-emerald-600">{client.lastRateQuoted}</span>
+                            <i className="fa-solid fa-tag mr-2 w-3 text-slate-500"></i>
+                            Enquiry Rate: <span className="ml-1 font-bold text-emerald-400">{client.lastRateQuoted}</span>
                           </div>
                         )}
                         <div className="flex items-center text-[10px] text-slate-500">
-                          <i className={`fa-solid fa-calendar-check mr-2 w-3 ${String(client.orderFrequency) === "0" || !client.orderFrequency || client.orderFrequency === "N/A" ? 'text-red-500 animate-pulse' : 'text-slate-400'}`}></i>
-                          Order Freq: 
-                          <span className={`ml-1 font-bold ${String(client.orderFrequency) === "0" || !client.orderFrequency || client.orderFrequency === "N/A" ? 'text-red-600 bg-red-50 px-1.5 py-0.5 rounded border border-red-200 shadow-sm' : 'text-slate-700'}`}>
+                          <i className={`fa-solid fa-calendar-check mr-2 w-3 ${String(client.orderFrequency) === "0" || !client.orderFrequency || client.orderFrequency === "N/A" ? 'text-red-400 animate-pulse' : 'text-slate-500'}`}></i>
+                          Order Freq:
+                          <span className={`ml-1 font-bold ${String(client.orderFrequency) === "0" || !client.orderFrequency || client.orderFrequency === "N/A" ? 'text-red-400 bg-red-500/10 px-1.5 py-0.5 rounded border border-red-500/20 shadow-sm' : 'text-slate-300'}`}>
                             {client.orderFrequency || 'N/A'}
                           </span>
                         </div>
                         <div className="flex items-center text-[10px] text-slate-500">
-                          <i className="fa-solid fa-money-bill-trend-up mr-2 w-3 text-slate-400"></i>
-                          Avg Size: <span className="ml-1 font-bold text-slate-700">{client.averageOrderSize}</span>
+                          <i className="fa-solid fa-money-bill-trend-up mr-2 w-3 text-slate-500"></i>
+                          Avg Size: <span className="ml-1 font-bold text-slate-300">{client.averageOrderSize}</span>
                         </div>
-                        <div className="flex items-center text-[10px] text-slate-400 border-t border-slate-100 pt-1 mt-0.5">
-                          <i className="fa-solid fa-rotate mr-2 w-3 text-slate-300"></i>
+                        <div className="flex items-center text-[10px] text-slate-500 border-t border-white/5 pt-1 mt-0.5">
+                          <i className="fa-solid fa-rotate mr-2 w-3 text-slate-600"></i>
                           Call Freq: <span className="ml-1 text-slate-500">{client.frequencyOfCalling} Days</span>
                         </div>
                       </div>
@@ -406,13 +406,13 @@ const ClientList: React.FC<ClientListProps> = ({ clients, onSelectClient, onAddN
                         {isTodayStatus ? 'TODAY' : dateToEvaluate}
                       </div>
                       {statusFilter === 'all' && client.before3Days && client.before3Days !== 'N/A' && (
-                        <div className="mt-2 text-[9px] text-slate-400 font-medium">
-                          <span className="text-purple-600 font-bold">3d Before:</span> {client.before3Days}
+                        <div className="mt-2 text-[9px] text-slate-500 font-medium">
+                          <span className="text-purple-400 font-bold">3d Before:</span> {client.before3Days}
                         </div>
                       )}
                       {statusFilter === 'all' && client.before10Days && client.before10Days !== 'N/A' && (
-                        <div className="mt-0.5 text-[9px] text-slate-400 font-medium">
-                          <span className="text-indigo-600 font-bold">10d Before:</span> {client.before10Days}
+                        <div className="mt-0.5 text-[9px] text-slate-500 font-medium">
+                          <span className="text-amber-400 font-bold">10d Before:</span> {client.before10Days}
                         </div>
                       )}
                     </td>
@@ -421,21 +421,21 @@ const ClientList: React.FC<ClientListProps> = ({ clients, onSelectClient, onAddN
                         {/* Trading Party Toggle */}
                         <div className="flex flex-col items-center mr-2">
                           <label className="relative inline-flex items-center cursor-pointer">
-                            <input 
-                              type="checkbox" 
+                            <input
+                              type="checkbox"
                               className="sr-only peer"
                               checked={(localTradingParties[client.id] || client.tradingParty || 'No') === 'Yes'}
                               onChange={() => handleToggleTradingParty(client)}
                               disabled={togglingId === client.id || !client.rowIndex}
                             />
-                            <div className="w-8 h-4 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-emerald-500 opacity-90 hover:opacity-100"></div>
+                            <div className="w-8 h-4 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-emerald-500 opacity-90 hover:opacity-100"></div>
                           </label>
                           <span className="text-[8px] font-bold text-slate-500 mt-1 uppercase">DNC</span>
                         </div>
                         {onEditClient && (
                           <button
                             onClick={() => onEditClient(client)}
-                            className="p-2 rounded-lg transition-all inline-flex items-center justify-center text-slate-400 hover:text-indigo-600 hover:bg-indigo-50"
+                            className="p-2 rounded-lg transition-all inline-flex items-center justify-center text-slate-500 hover:text-amber-400 hover:bg-amber-400/10"
                             title="Edit Client Basic Details"
                           >
                             <i className="fa-solid fa-pen"></i>
@@ -445,7 +445,7 @@ const ClientList: React.FC<ClientListProps> = ({ clients, onSelectClient, onAddN
                           onClick={() => onSelectClient(client)}
                           className={`p-2 rounded-lg transition-all inline-flex items-center space-x-1 ${isTodayStatus
                             ? 'bg-amber-600 text-white hover:bg-amber-700 shadow-md shadow-amber-600/20'
-                            : 'text-blue-600 hover:bg-blue-50'
+                            : 'text-amber-400 hover:bg-amber-400/10'
                             }`}
                         >
                           <i className={`fa-solid ${isTodayStatus ? 'fa-phone-flip' : 'fa-clipboard-list'}`}></i>
@@ -458,12 +458,12 @@ const ClientList: React.FC<ClientListProps> = ({ clients, onSelectClient, onAddN
               })
             ) : (
               <tr>
-                <td colSpan={5} className="px-6 py-12 text-center text-slate-400">
+                <td colSpan={5} className="px-6 py-12 text-center text-slate-500">
                   <i className="fa-solid fa-folder-open text-4xl mb-3 opacity-20"></i>
                   <p className="text-sm font-medium">No clients match your current filters.</p>
                   <button
                     onClick={() => { setSearchTerm(''); setStatusFilter('all'); setCrmFilter('all'); setSortConfig({ key: null, direction: 'asc' }); }}
-                    className="mt-4 text-blue-600 text-xs font-bold hover:underline"
+                    className="mt-4 text-amber-400 text-xs font-bold hover:underline"
                   >
                     Clear all filters
                   </button>

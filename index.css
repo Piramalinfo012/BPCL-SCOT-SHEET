@@ -1,1 +1,51 @@
 @import "tailwindcss";
+
+/* ============ Light Mode Overrides ============
+   Scoped under html.light (toggled by ThemeContext).
+   Uses substring attribute selectors so every existing
+   component className keeps working unchanged, in both themes. */
+html.light {
+  color-scheme: light;
+}
+
+html.light [class*="bg-[#0a0a0a]"] { background-color: #f7f2e6 !important; }
+html.light [class*="bg-[#141414]"] { background-color: #ffffff !important; }
+html.light [class*="bg-[#1c1c1c]"] { background-color: #f1e9d6 !important; }
+
+html.light [class*="text-amber-50"] { color: #241a08 !important; }
+html.light [class*="text-amber-100"] { color: #3a2a10 !important; }
+html.light [class*="text-amber-200"] { color: #7c5a12 !important; }
+html.light [class*="text-amber-400"] { color: #a16207 !important; }
+
+html.light [class*="text-slate-300"] { color: #334155 !important; }
+html.light [class*="text-slate-400"] { color: #64748b !important; }
+html.light [class*="text-slate-500"] { color: #475569 !important; }
+html.light [class*="placeholder:text-slate-500"]::placeholder { color: #94a3b8 !important; }
+
+html.light [class*="border-amber-400/10"] { border-color: rgba(180,131,15,0.18) !important; }
+html.light [class*="border-amber-400/20"] { border-color: rgba(180,131,15,0.3) !important; }
+html.light [class*="border-amber-400/30"] { border-color: rgba(180,131,15,0.4) !important; }
+html.light [class*="border-white/5"] { border-color: rgba(0,0,0,0.08) !important; }
+html.light [class*="border-white/10"] { border-color: rgba(0,0,0,0.12) !important; }
+
+html.light [class*="bg-white/5"] { background-color: rgba(0,0,0,0.04) !important; }
+html.light [class*="bg-white/10"] { background-color: rgba(0,0,0,0.08) !important; }
+html.light [class*="divide-white/5"] > :not([hidden]) ~ :not([hidden]) { border-color: rgba(0,0,0,0.08) !important; }
+
+html.light [class*="bg-black/70"] { background-color: rgba(15,15,15,0.5) !important; }
+html.light [class*="bg-black/60"] { background-color: rgba(15,15,15,0.4) !important; }
+
+html.light [class*="text-red-400"] { color: #dc2626 !important; }
+html.light [class*="bg-red-950/40"] { background-color: #fef2f2 !important; }
+html.light [class*="text-emerald-400"] { color: #059669 !important; }
+html.light [class*="text-blue-400"] { color: #2563eb !important; }
+html.light [class*="text-purple-400"] { color: #9333ea !important; }
+html.light [class*="text-rose-400"] { color: #e11d48 !important; }
+
+/* Theme toggle button */
+.theme-toggle-btn {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+.theme-toggle-btn:hover {
+  transform: rotate(20deg);
+}

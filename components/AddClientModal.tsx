@@ -37,16 +37,16 @@ const AddClientModal: React.FC<AddClientModalProps> = ({ onClose, onSave, unique
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-xl overflow-hidden flex flex-col">
-        <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
-          <h2 className="text-lg font-black text-slate-800 flex items-center">
-            <i className="fa-solid fa-user-plus mr-3 text-indigo-600"></i>
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
+      <div className="bg-[#141414] rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden flex flex-col border border-amber-400/10">
+        <div className="px-6 py-4 border-b border-amber-400/10 flex justify-between items-center bg-[#1c1c1c]/50">
+          <h2 className="text-lg font-black text-amber-50 flex items-center">
+            <i className="fa-solid fa-user-plus mr-3 text-amber-400"></i>
             Add New Client
           </h2>
-          <button 
+          <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 transition-colors"
+            className="text-slate-500 hover:text-amber-300 transition-colors"
           >
             <i className="fa-solid fa-times text-xl"></i>
           </button>
@@ -56,12 +56,12 @@ const AddClientModal: React.FC<AddClientModalProps> = ({ onClose, onSave, unique
           <form id="add-client-form" onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">CRM NAME *</label>
+                <label className="block text-xs font-bold text-slate-400 mb-1">CRM NAME *</label>
                 <div className="relative">
                   <select
                     required
                     name="crmName"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm appearance-none cursor-pointer"
+                    className="w-full px-3 py-2 bg-[#1c1c1c] border border-amber-400/20 rounded-lg focus:ring-2 focus:ring-amber-400/40 outline-none text-sm appearance-none cursor-pointer text-amber-50"
                     value={formData.crmName}
                     onChange={handleChange as any}
                   >
@@ -74,68 +74,68 @@ const AddClientModal: React.FC<AddClientModalProps> = ({ onClose, onSave, unique
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">CLIENT NAME *</label>
+                <label className="block text-xs font-bold text-slate-400 mb-1">CLIENT NAME *</label>
                 <input 
                   required
                   type="text"
                   name="clientName"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm"
+                  className="w-full px-3 py-2 bg-[#1c1c1c] border border-amber-400/20 rounded-lg focus:ring-2 focus:ring-amber-400/40 outline-none text-sm text-amber-50"
                   value={formData.clientName}
                   onChange={handleChange}
                   placeholder="e.g. ABC Corp"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">NUMBER *</label>
+                <label className="block text-xs font-bold text-slate-400 mb-1">NUMBER *</label>
                 <input 
                   required
                   type="text"
                   name="number"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm"
+                  className="w-full px-3 py-2 bg-[#1c1c1c] border border-amber-400/20 rounded-lg focus:ring-2 focus:ring-amber-400/40 outline-none text-sm text-amber-50"
                   value={formData.number}
                   onChange={handleChange}
                   placeholder="e.g. 9876543210"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">CONTACT PERSON</label>
+                <label className="block text-xs font-bold text-slate-400 mb-1">CONTACT PERSON</label>
                 <input 
                   type="text"
                   name="contactPerson"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm"
+                  className="w-full px-3 py-2 bg-[#1c1c1c] border border-amber-400/20 rounded-lg focus:ring-2 focus:ring-amber-400/40 outline-none text-sm text-amber-50"
                   value={formData.contactPerson}
                   onChange={handleChange}
                   placeholder="e.g. John Doe"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">PRODUCT NAME</label>
+                <label className="block text-xs font-bold text-slate-400 mb-1">PRODUCT NAME</label>
                 <input 
                   type="text"
                   name="productName"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm"
+                  className="w-full px-3 py-2 bg-[#1c1c1c] border border-amber-400/20 rounded-lg focus:ring-2 focus:ring-amber-400/40 outline-none text-sm text-amber-50"
                   value={formData.productName}
                   onChange={handleChange}
                   placeholder="e.g. Software License"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">AVERAGE ORDER SIZE</label>
+                <label className="block text-xs font-bold text-slate-400 mb-1">AVERAGE ORDER SIZE</label>
                 <input 
                   type="text"
                   name="averageOrderSize"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm"
+                  className="w-full px-3 py-2 bg-[#1c1c1c] border border-amber-400/20 rounded-lg focus:ring-2 focus:ring-amber-400/40 outline-none text-sm text-amber-50"
                   value={formData.averageOrderSize}
                   onChange={handleChange}
                   placeholder="e.g. 5000"
                 />
               </div>
               <div className="md:col-span-2">
-                <label className="block text-xs font-bold text-slate-700 mb-1">ORDER FREQUENCY IN DAYS</label>
+                <label className="block text-xs font-bold text-slate-400 mb-1">ORDER FREQUENCY IN DAYS</label>
                 <input 
                   type="text"
                   name="orderFrequency"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm"
+                  className="w-full px-3 py-2 bg-[#1c1c1c] border border-amber-400/20 rounded-lg focus:ring-2 focus:ring-amber-400/40 outline-none text-sm text-amber-50"
                   value={formData.orderFrequency}
                   onChange={handleChange}
                   placeholder="e.g. 30"
@@ -145,24 +145,24 @@ const AddClientModal: React.FC<AddClientModalProps> = ({ onClose, onSave, unique
           </form>
         </div>
 
-        <div className="px-6 py-4 bg-slate-50/50 border-t border-slate-100 flex justify-end space-x-3">
-          <button 
+        <div className="px-6 py-4 bg-[#1c1c1c]/50 border-t border-amber-400/10 flex justify-end space-x-3">
+          <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 font-bold text-slate-500 hover:bg-slate-100 rounded-lg transition-colors text-sm"
+            className="px-4 py-2 font-bold text-slate-400 hover:bg-white/5 rounded-lg transition-colors text-sm"
             disabled={isSaving}
           >
             Cancel
           </button>
-          <button 
+          <button
             type="submit"
             form="add-client-form"
             disabled={isSaving}
-            className="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center text-sm"
+            className="px-6 py-2 bg-linear-to-r from-amber-300 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-[#1c1408] font-bold rounded-lg shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center text-sm"
           >
             {isSaving ? (
               <>
-                <div className="h-4 w-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2"></div>
+                <div className="h-4 w-4 border-2 border-[#1c1408]/30 border-t-[#1c1408] rounded-full animate-spin mr-2"></div>
                 Saving...
               </>
             ) : (

@@ -197,8 +197,8 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-slate-900 border-none shadow-xl rounded-xl p-3 flex flex-col items-center">
-          <p className="text-white text-[10px] font-black uppercase tracking-wider mb-1">
+        <div className="bg-[#1c1c1c] border border-amber-400/20 shadow-xl rounded-xl p-3 flex flex-col items-center">
+          <p className="text-amber-50 text-[10px] font-black uppercase tracking-wider mb-1">
             {label}
           </p>
           <p className="text-emerald-400 font-bold text-lg leading-none">
@@ -216,14 +216,14 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       {/* Global Month Filter */}
-      <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-[#141414] p-4 rounded-2xl shadow-lg border border-amber-400/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center space-x-3">
-          <i className="fa-solid fa-filter text-indigo-500"></i>
+          <i className="fa-solid fa-filter text-amber-400"></i>
           <span className="text-xs font-black uppercase text-slate-400">
             Month Filter:
           </span>
           <select
-            className="bg-slate-50 border border-slate-200 rounded-lg px-4 py-1.5 text-xs font-bold outline-none cursor-pointer hover:border-indigo-300 transition-colors"
+            className="bg-[#1c1c1c] border border-amber-400/20 rounded-lg px-4 py-1.5 text-xs font-bold outline-none cursor-pointer hover:border-amber-400/50 transition-colors text-amber-50"
             value={selectedMonth}
             onChange={(e) => setSelectedMonth(e.target.value)}
           >
@@ -235,8 +235,8 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
             ))}
           </select>
         </div>
-        <div className="text-xs font-bold text-slate-400 flex items-center bg-slate-50 px-3 py-1.5 rounded-full">
-          <i className="fa-solid fa-calendar-check mr-2 text-indigo-400"></i>
+        <div className="text-xs font-bold text-slate-400 flex items-center bg-[#1c1c1c] px-3 py-1.5 rounded-full border border-amber-400/10">
+          <i className="fa-solid fa-calendar-check mr-2 text-amber-400"></i>
           Performance Report for{" "}
           {selectedMonth === "all" ? "All Months" : selectedMonth}
         </div>
@@ -247,7 +247,7 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
           title="Total Call"
           value={stats.totalCalls}
           icon="fa-list-check"
-          color="bg-indigo-500"
+          color="bg-amber-500"
           description={`Total interactions in ${selectedMonth === "all" ? "all months" : selectedMonth}`}
         />
         <DashboardCard
@@ -268,14 +268,14 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Party Specific Calendar */}
-        <div className="lg:col-span-2 bg-white p-4 sm:p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm">
+        <div className="lg:col-span-2 bg-[#141414] p-4 sm:p-6 md:p-8 rounded-3xl border border-amber-400/10 shadow-lg">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
-              <h2 className="text-xl font-black text-slate-800 flex items-center">
-                <i className="fa-solid fa-calendar-days mr-3 text-indigo-600"></i>
+              <h2 className="text-xl font-black text-amber-50 flex items-center">
+                <i className="fa-solid fa-calendar-days mr-3 text-amber-400"></i>
                 Party Order Calendar
               </h2>
-              <p className="text-[11px] font-bold text-slate-400 uppercase mt-1">
+              <p className="text-[11px] font-bold text-slate-500 uppercase mt-1">
                 Order tracking for{" "}
                 {selectedMonth === "all" ? "All Months" : selectedMonth}
               </p>
@@ -286,7 +286,7 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
               </span>
               <div className="relative" ref={partyDropdownRef}>
                 <div
-                  className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-xs font-bold outline-none w-[200px] cursor-pointer flex justify-between items-center"
+                  className="bg-[#1c1c1c] border border-amber-400/20 rounded-xl px-4 py-2 text-xs font-bold outline-none w-[200px] cursor-pointer flex justify-between items-center text-amber-50"
                   onClick={() => setIsPartyDropdownOpen(!isPartyDropdownOpen)}
                 >
                   <span className="truncate mr-2">{selectedPartyName}</span>
@@ -295,14 +295,14 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
                   ></i>
                 </div>
                 {isPartyDropdownOpen && (
-                  <div className="absolute z-10 top-full mt-1 w-[250px] right-0 sm:right-auto sm:left-auto bg-white border border-slate-200 rounded-xl shadow-lg flex flex-col max-h-[300px]">
-                    <div className="p-2 border-b border-slate-100 sticky top-0 bg-white z-20">
+                  <div className="absolute z-10 top-full mt-1 w-[250px] right-0 sm:right-auto sm:left-auto bg-[#1c1c1c] border border-amber-400/20 rounded-xl shadow-lg flex flex-col max-h-[300px]">
+                    <div className="p-2 border-b border-amber-400/10 sticky top-0 bg-[#1c1c1c] z-20">
                       <div className="relative">
-                        <i className="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
+                        <i className="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-[10px]"></i>
                         <input
                           type="text"
                           placeholder="Search party..."
-                          className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs outline-none focus:border-indigo-400"
+                          className="w-full bg-[#141414] border border-amber-400/20 rounded-lg pl-8 pr-3 py-1.5 text-xs outline-none focus:border-amber-400 text-amber-50"
                           value={partySearchQuery}
                           onChange={(e) => setPartySearchQuery(e.target.value)}
                           onClick={(e) => e.stopPropagation()}
@@ -312,7 +312,7 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
                     </div>
                     <div className="overflow-y-auto overflow-x-hidden flex-1 p-1">
                       <div
-                        className={`px-3 py-2 text-xs font-bold rounded-lg cursor-pointer transition-colors select-none ${selectedPartyId === "all" ? "bg-indigo-50 text-indigo-600" : "hover:bg-slate-50 text-slate-700"}`}
+                        className={`px-3 py-2 text-xs font-bold rounded-lg cursor-pointer transition-colors select-none ${selectedPartyId === "all" ? "bg-amber-400/10 text-amber-400" : "hover:bg-white/5 text-slate-300"}`}
                         onClick={() => {
                           setSelectedPartyId("all");
                           setIsPartyDropdownOpen(false);
@@ -322,14 +322,14 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
                         -- Select Party --
                       </div>
                       {filteredParties.length === 0 ? (
-                        <div className="px-3 py-4 text-xs text-center text-slate-400">
+                        <div className="px-3 py-4 text-xs text-center text-slate-500">
                           No parties found
                         </div>
                       ) : (
                         filteredParties.map((c) => (
                           <div
                             key={c.id}
-                            className={`px-3 py-2 text-xs font-bold rounded-lg cursor-pointer transition-colors break-words select-none ${selectedPartyId === c.id ? "bg-indigo-50 text-indigo-600" : "hover:bg-slate-50 text-slate-700"}`}
+                            className={`px-3 py-2 text-xs font-bold rounded-lg cursor-pointer transition-colors break-words select-none ${selectedPartyId === c.id ? "bg-amber-400/10 text-amber-400" : "hover:bg-white/5 text-slate-300"}`}
                             onClick={() => {
                               setSelectedPartyId(c.id);
                               setIsPartyDropdownOpen(false);
@@ -351,7 +351,7 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
             {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
               <div
                 key={day}
-                className="text-center text-[10px] font-black text-slate-400 uppercase py-2"
+                className="text-center text-[10px] font-black text-slate-500 uppercase py-2"
               >
                 {day}
               </div>
@@ -392,7 +392,7 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
                   return "bg-slate-400 border-slate-500";
                 if (s.includes("he will order"))
                   return "bg-purple-500 border-purple-600";
-                return "bg-indigo-600 border-indigo-700"; // Default fallback
+                return "bg-amber-600 border-amber-700"; // Default fallback
               };
 
               const statusColor = hasOrder
@@ -404,12 +404,12 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
                   key={idx}
                   className={`aspect-square rounded-xl border flex flex-col items-center justify-center relative transition-all ${
                     !isCurrentMonth
-                      ? "bg-slate-50/30 border-transparent opacity-20"
+                      ? "bg-[#141414]/30 border-transparent opacity-20"
                       : hasOrder
                         ? `${statusColor} text-white shadow-lg scale-105`
                         : isDayToday
-                          ? "bg-indigo-50 border-indigo-200"
-                          : "bg-white border-slate-100 hover:border-slate-300"
+                          ? "bg-amber-400/10 border-amber-400/30"
+                          : "bg-[#1c1c1c] border-white/5 hover:border-amber-400/30"
                   }`}
                   title={
                     hasOrder
@@ -418,7 +418,7 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
                   }
                 >
                   <span
-                    className={`text-xs font-bold mb-1 ${hasOrder ? "text-white" : isDayToday ? "text-indigo-600" : "text-slate-600"}`}
+                    className={`text-xs font-bold mb-1 ${hasOrder ? "text-white" : isDayToday ? "text-amber-400" : "text-slate-400"}`}
                   >
                     {selectedMonth === "all" && hasOrder
                       ? format(new Date(logForDay.timestamp), "d MMM")
@@ -441,9 +441,9 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
             })}
           </div>
           {selectedPartyId === "all" && (
-            <div className="mt-4 p-4 bg-indigo-50 rounded-xl border border-indigo-100 flex items-center space-x-3">
-              <i className="fa-solid fa-circle-info text-indigo-500"></i>
-              <p className="text-xs font-medium text-indigo-700">
+            <div className="mt-4 p-4 bg-amber-400/10 rounded-xl border border-amber-400/20 flex items-center space-x-3">
+              <i className="fa-solid fa-circle-info text-amber-400"></i>
+              <p className="text-xs font-medium text-amber-200/80">
                 Select a party from the dropdown above to see their specific
                 order dates in this calendar.
               </p>
@@ -454,12 +454,12 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
         {/* Right Column: Chart + Logs */}
         <div className="flex flex-col gap-8 h-full">
           {/* Default Chart for Last 7 Days Orders */}
-          <div className="bg-white p-4 sm:p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col h-[320px]">
-            <h2 className="text-xl font-black text-slate-800 mb-1 flex items-center">
+          <div className="bg-[#141414] p-4 sm:p-6 md:p-8 rounded-3xl border border-amber-400/10 shadow-lg flex flex-col h-[320px]">
+            <h2 className="text-xl font-black text-amber-50 mb-1 flex items-center">
               <i className="fa-solid fa-chart-column mr-3 text-emerald-500"></i>
               7-Day Trend
             </h2>
-            <p className="text-[11px] font-bold text-slate-400 uppercase mb-6">
+            <p className="text-[11px] font-bold text-slate-500 uppercase mb-6">
               Received Orders Last 7 Days
             </p>
             <div className="flex-1 w-full min-h-0">
@@ -479,11 +479,11 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
                     allowDecimals={false}
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#cbd5e1", fontSize: 10, fontWeight: 700 }}
+                    tick={{ fill: "#64748b", fontSize: 10, fontWeight: 700 }}
                   />
                   <Tooltip
                     content={<CustomTooltip />}
-                    cursor={{ fill: "#f1f5f9", radius: 8 }}
+                    cursor={{ fill: "#1c1c1c", radius: 8 }}
                   />
                   <defs>
                     <linearGradient id="colorOrdersToday" x1="0" y1="0" x2="0" y2="1">
@@ -491,12 +491,12 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
                       <stop offset="100%" stopColor="#047857" />
                     </linearGradient>
                     <linearGradient id="colorOrdersPast" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#6366f1" />
-                      <stop offset="100%" stopColor="#4338ca" />
+                      <stop offset="0%" stopColor="#f4d675" />
+                      <stop offset="100%" stopColor="#b8860b" />
                     </linearGradient>
                     <filter id="shadow3d" x="-20%" y="-20%" width="140%" height="140%">
-                      <feDropShadow dx="2" dy="4" stdDeviation="3" floodColor="#0f172a" floodOpacity="0.25" />
-                      <feDropShadow dx="-1" dy="-1" stdDeviation="1" floodColor="#ffffff" floodOpacity="0.6" />
+                      <feDropShadow dx="2" dy="4" stdDeviation="3" floodColor="#000000" floodOpacity="0.4" />
+                      <feDropShadow dx="-1" dy="-1" stdDeviation="1" floodColor="#ffffff" floodOpacity="0.15" />
                     </filter>
                   </defs>
                   <Bar dataKey="orders" radius={[6, 6, 6, 6]} maxBarSize={40}>
@@ -516,9 +516,9 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
           </div>
 
           {/* Recent Logs List */}
-          <div className="bg-white p-4 sm:p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col">
-            <h2 className="text-xl font-black text-slate-800 mb-6 flex items-center shrink-0">
-              <i className="fa-solid fa-history mr-3 text-indigo-600"></i>
+          <div className="bg-[#141414] p-4 sm:p-6 md:p-8 rounded-3xl border border-amber-400/10 shadow-lg flex flex-col">
+            <h2 className="text-xl font-black text-amber-50 mb-6 flex items-center shrink-0">
+              <i className="fa-solid fa-history mr-3 text-amber-400"></i>
               Recent Logs
             </h2>
             <div className="space-y-4 overflow-y-auto pr-2 scrollbar-hide max-h-[400px] xl:max-h-[500px]">
@@ -527,22 +527,22 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
                 return (
                   <div
                     key={idx}
-                    className="p-4 bg-slate-50 rounded-2xl border border-slate-100 hover:border-indigo-200 transition-colors"
+                    className="p-4 bg-[#1c1c1c] rounded-2xl border border-white/5 hover:border-amber-400/30 transition-colors"
                   >
                     <div className="flex justify-between items-start mb-1">
-                      <span className="text-[10px] font-black text-slate-800 uppercase line-clamp-1 flex-1">
+                      <span className="text-[10px] font-black text-amber-50 uppercase line-clamp-1 flex-1">
                         {log.clientName}
                       </span>
                       <span
-                        className={`text-[9px] font-black px-2 py-0.5 rounded uppercase ml-2 ${log.orderStatus === "RECIEVED" ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"}`}
+                        className={`text-[9px] font-black px-2 py-0.5 rounded uppercase ml-2 ${log.orderStatus === "RECIEVED" ? "bg-emerald-500/10 text-emerald-400" : "bg-white/10 text-slate-400"}`}
                       >
                         {log.orderStatus}
                       </span>
                     </div>
-                    <p className="text-[10px] text-slate-500 italic mb-1 line-clamp-2">
+                    <p className="text-[10px] text-slate-400 italic mb-1 line-clamp-2">
                       "{log.remark || "No remark provided"}"
                     </p>
-                    <p className="text-[9px] font-bold text-slate-400">
+                    <p className="text-[9px] font-bold text-slate-500">
                       {isValid(logDate)
                         ? format(logDate, "MMM d, h:mm a")
                         : "Invalid date"}
@@ -551,7 +551,7 @@ const DashboardView: React.FC<DashboardViewProps> = ({ clients, logs }) => {
                 );
               })}
               {(!logs || logs.length === 0) && (
-                <div className="text-center py-12 text-slate-400">
+                <div className="text-center py-12 text-slate-500">
                   <i className="fa-solid fa-ghost text-2xl mb-2 opacity-20"></i>
                   <p className="text-xs font-bold">No activity recorded yet.</p>
                 </div>

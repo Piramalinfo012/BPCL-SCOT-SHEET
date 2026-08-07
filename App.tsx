@@ -11,6 +11,7 @@ import ReportView from './components/ReportView';
 import LoginPage from './components/LoginPage';
 import Layout from './components/Layout';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { ThemeProvider } from './contexts/ThemeContext';
 
 
 
@@ -119,7 +120,7 @@ const ProtectedRoutes: React.FC = () => {
     }
   };
 
-  if (authLoading) return <div className="h-screen flex items-center justify-center"><div className="animate-spin h-8 w-8 border-4 border-indigo-600 rounded-full border-t-transparent"></div></div>;
+  if (authLoading) return <div className="h-screen flex items-center justify-center bg-[#0a0a0a]"><div className="animate-spin h-8 w-8 border-4 border-amber-400 rounded-full border-t-transparent"></div></div>;
   if (!user) return <Navigate to="/login" replace />;
 
   return (
@@ -179,12 +180,14 @@ const ProtectedRoutes: React.FC = () => {
 const App: React.FC = () => {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/*" element={<ProtectedRoutes />} />
-        </Routes>
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/*" element={<ProtectedRoutes />} />
+          </Routes>
+        </AuthProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 };
