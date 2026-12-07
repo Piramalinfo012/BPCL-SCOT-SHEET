@@ -110,7 +110,7 @@ const LoginPage: React.FC = () => {
                         </div>
                     </div>
                     <h1 className="text-3xl font-black tracking-tight leading-none mb-1.5 lp-gold-text">
-                        SCOT<span> SHEET</span>
+                        BPCL SCOT<span> SHEET</span>
                     </h1>
                     <p className="text-slate-400 font-medium text-xs">Sign in to access your dashboard</p>
                 </div>

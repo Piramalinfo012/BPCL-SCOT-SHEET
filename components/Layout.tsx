@@ -18,7 +18,7 @@ const Layout: React.FC = () => {
                                 <img src={logo} alt="Logo" className="h-7 sm:h-9 w-auto rounded-full bg-white object-contain p-0.5" />
                             </div>
                             <h1 className="text-lg sm:text-xl font-black tracking-tight bg-linear-to-r from-amber-200 via-yellow-300 to-amber-400 bg-clip-text text-transparent truncate">
-                                SCOT<span> SHEET</span>
+                                BPCL SCOT<span> SHEET</span>
                             </h1>
                         </div>
 

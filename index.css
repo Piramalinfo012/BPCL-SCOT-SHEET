@@ -1,45 +1,72 @@
 @import "tailwindcss";
 
-/* ============ Light Mode Overrides ============
-   Scoped under html.light (toggled by ThemeContext).
+/* ============ BPCL Blue & Gold Theme ============
+   Dark Mode: Deep BPCL Navy (#061224 / #0c1d38 / #13294b) + Gold accents
+   Light Mode (html.light): Crisp Ice Blue (#eef4fb / #ffffff / #e2ecf7) + BPCL Royal Blue & Gold accents
    Uses substring attribute selectors so every existing
    component className keeps working unchanged, in both themes. */
+
+/* ---------- Dark Mode (BPCL Deep Navy & Gold) ---------- */
+html:not(.light) {
+  color-scheme: dark;
+}
+
+html:not(.light) [class*="bg-[#0a0a0a]"] { background-color: #061224 !important; }
+html:not(.light) [class*="bg-[#0a0a0a]/90"] { background-color: rgba(6, 18, 36, 0.9) !important; }
+html:not(.light) [class*="bg-[#141414]"] { background-color: #0c1d38 !important; }
+html:not(.light) [class*="bg-[#141414]/30"] { background-color: rgba(12, 29, 56, 0.35) !important; }
+html:not(.light) [class*="bg-[#1c1c1c]"] { background-color: #13294b !important; }
+html:not(.light) [class*="bg-[#1c1c1c]/50"] { background-color: rgba(19, 41, 75, 0.55) !important; }
+
+html:not(.light) [class*="border-amber-400/10"] { border-color: rgba(56, 189, 248, 0.16) !important; }
+html:not(.light) [class*="border-amber-400/20"] { border-color: rgba(251, 191, 36, 0.25) !important; }
+html:not(.light) [class*="border-amber-400/30"] { border-color: rgba(251, 191, 36, 0.38) !important; }
+
+/* ---------- Light Mode (BPCL Royal Blue & Gold) ---------- */
 html.light {
   color-scheme: light;
 }
 
-html.light [class*="bg-[#0a0a0a]"] { background-color: #f7f2e6 !important; }
+html.light [class*="bg-[#0a0a0a]"] { background-color: #eef4fb !important; }
+html.light [class*="bg-[#0a0a0a]/90"] { background-color: rgba(238, 244, 251, 0.92) !important; }
 html.light [class*="bg-[#141414]"] { background-color: #ffffff !important; }
-html.light [class*="bg-[#1c1c1c]"] { background-color: #f1e9d6 !important; }
+html.light [class*="bg-[#141414]/30"] { background-color: rgba(255, 255, 255, 0.5) !important; }
+html.light [class*="bg-[#1c1c1c]"] { background-color: #e2ecf7 !important; }
+html.light [class*="bg-[#1c1c1c]/50"] { background-color: rgba(226, 236, 247, 0.65) !important; }
 
-html.light [class*="text-amber-50"] { color: #241a08 !important; }
-html.light [class*="text-amber-100"] { color: #3a2a10 !important; }
-html.light [class*="text-amber-200"] { color: #7c5a12 !important; }
-html.light [class*="text-amber-400"] { color: #a16207 !important; }
+html.light [class*="text-amber-50"] { color: #0b1f3a !important; }
+html.light [class*="text-amber-100"] { color: #132f54 !important; }
+html.light [class*="text-amber-200"] { color: #004b93 !important; }
+html.light [class*="text-amber-400"] { color: #004b93 !important; }
 
-html.light [class*="text-slate-300"] { color: #334155 !important; }
-html.light [class*="text-slate-400"] { color: #64748b !important; }
-html.light [class*="text-slate-500"] { color: #475569 !important; }
-html.light [class*="placeholder:text-slate-500"]::placeholder { color: #94a3b8 !important; }
+html.light [class*="text-slate-300"] { color: #1e293b !important; }
+html.light [class*="text-slate-400"] { color: #475569 !important; }
+html.light [class*="text-slate-500"] { color: #334155 !important; }
+html.light [class*="placeholder:text-slate-500"]::placeholder { color: #64748b !important; }
 
-html.light [class*="border-amber-400/10"] { border-color: rgba(180,131,15,0.18) !important; }
-html.light [class*="border-amber-400/20"] { border-color: rgba(180,131,15,0.3) !important; }
-html.light [class*="border-amber-400/30"] { border-color: rgba(180,131,15,0.4) !important; }
-html.light [class*="border-white/5"] { border-color: rgba(0,0,0,0.08) !important; }
-html.light [class*="border-white/10"] { border-color: rgba(0,0,0,0.12) !important; }
+html.light [class*="border-amber-400/10"] { border-color: rgba(0, 75, 147, 0.14) !important; }
+html.light [class*="border-amber-400/20"] { border-color: rgba(0, 75, 147, 0.26) !important; }
+html.light [class*="border-amber-400/30"] { border-color: rgba(0, 75, 147, 0.42) !important; }
+html.light [class*="border-white/5"] { border-color: rgba(0, 75, 147, 0.10) !important; }
+html.light [class*="border-white/10"] { border-color: rgba(0, 75, 147, 0.16) !important; }
 
-html.light [class*="bg-white/5"] { background-color: rgba(0,0,0,0.04) !important; }
-html.light [class*="bg-white/10"] { background-color: rgba(0,0,0,0.08) !important; }
-html.light [class*="divide-white/5"] > :not([hidden]) ~ :not([hidden]) { border-color: rgba(0,0,0,0.08) !important; }
+html.light [class*="bg-white/5"] { background-color: rgba(0, 75, 147, 0.05) !important; }
+html.light [class*="bg-white/10"] { background-color: rgba(0, 75, 147, 0.09) !important; }
+html.light [class*="divide-white/5"] > :not([hidden]) ~ :not([hidden]) { border-color: rgba(0, 75, 147, 0.10) !important; }
 
-html.light [class*="bg-black/70"] { background-color: rgba(15,15,15,0.5) !important; }
-html.light [class*="bg-black/60"] { background-color: rgba(15,15,15,0.4) !important; }
+html.light [class*="bg-black/70"] { background-color: rgba(6, 18, 36, 0.55) !important; }
+html.light [class*="bg-black/60"] { background-color: rgba(6, 18, 36, 0.45) !important; }
+
+/* Brand title contrast in light mode (BPCL Blue to Gold gradient) */
+html.light h1[class*="from-amber-200"] {
+  background-image: linear-gradient(to right, #004b93, #1d4ed8, #d97706) !important;
+}
 
 html.light [class*="text-red-400"] { color: #dc2626 !important; }
 html.light [class*="bg-red-950/40"] { background-color: #fef2f2 !important; }
 html.light [class*="text-emerald-400"] { color: #059669 !important; }
-html.light [class*="text-blue-400"] { color: #2563eb !important; }
-html.light [class*="text-purple-400"] { color: #9333ea !important; }
+html.light [class*="text-blue-400"] { color: #004b93 !important; }
+html.light [class*="text-purple-400"] { color: #7c3aed !important; }
 html.light [class*="text-rose-400"] { color: #e11d48 !important; }
 
 /* Theme toggle button */
